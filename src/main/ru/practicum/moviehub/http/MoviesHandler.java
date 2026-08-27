@@ -53,7 +53,7 @@ public class MoviesHandler extends BaseHttpHandler {
             sendError(ex, 400, "Некорректный параметр запроса — 'year'");
             return;
         }
-        sendJson(ex, 200 , GSON.toJson(store.getByYear(year)));
+        sendJson(ex, 200, GSON.toJson(store.getByYear(year)));
     }
 
     private void handlePost(HttpExchange ex) throws IOException {
