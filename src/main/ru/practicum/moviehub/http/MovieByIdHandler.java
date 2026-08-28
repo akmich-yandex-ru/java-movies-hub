@@ -36,7 +36,7 @@ public class MovieByIdHandler extends BaseHttpHandler {
                         })
                         .orElseGet(() -> {
                             try {
-                                sendError(ex, 404, "Фильм не найден");
+                                sendError(ex, 404, "Фильм с ID '" + id + "' не найден");
                             } catch (IOException e) {
                                 throw new RuntimeException(e);
                             }
@@ -46,7 +46,7 @@ public class MovieByIdHandler extends BaseHttpHandler {
             }
             case "DELETE": {
                 if (!store.deleteById(id)) {
-                    sendError(ex, 404, "Фильм не найден");
+                    sendError(ex, 404, "Фильм с ID '" + id + "' не найден");
                     return;
                 }
                 sendNoContent(ex);

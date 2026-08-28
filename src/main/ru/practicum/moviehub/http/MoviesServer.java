@@ -10,7 +10,7 @@ public class MoviesServer {
     private final HttpServer server;
     private final MoviesStore store;
 
-    public MoviesServer(MoviesStore moviesServer, int port) {
+    public MoviesServer(int port) {
         this.store = new MoviesStore();
         try {
             server = HttpServer.create(new InetSocketAddress(port), 0);

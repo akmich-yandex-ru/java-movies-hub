@@ -6,7 +6,6 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ru.practicum.moviehub.model.Movie;
-import ru.practicum.moviehub.store.MoviesStore;
 import ru.practicum.moviehub.api.ErrorResponse;
 
 import java.net.URI;
@@ -30,7 +29,7 @@ public class MoviesApiTest {
 
     @BeforeAll
     static void beforeAll() {
-        server = new MoviesServer(new MoviesStore(), 8080);
+        server = new MoviesServer(8080);
         server.start();
         client = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(2))
@@ -177,7 +176,7 @@ public class MoviesApiTest {
 
         assertEquals(404, resp.statusCode());
         assertContentType(resp);
-        assertErrorMessage(resp, "Фильм не найден");
+        assertErrorMessage(resp, "Фильм с ID '999' не найден");
     }
 
     @Test
@@ -213,7 +212,7 @@ public class MoviesApiTest {
 
         assertEquals(404, resp.statusCode());
         assertContentType(resp);
-        assertErrorMessage(resp, "Фильм не найден");
+        assertErrorMessage(resp, "Фильм с ID '123' не найден");
     }
 
     @Test
